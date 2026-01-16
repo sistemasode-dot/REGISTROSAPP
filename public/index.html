@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Registros</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <div class="logo">⚖️</div>
+            <h1>Sistema de Gestión de Registros</h1>
+        </div>
+        <div class="stats">
+            <!-- Las estadísticas se cargarán dinámicamente -->
+        </div>
+        <button class="btn-salir">🚪 Salir</button>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button class="nav-btn">🔄 Síguelo</button>
+        <button class="nav-btn">🌐 Sid Sunarp</button>
+        <button class="nav-btn">🌍 ExtraNet</button>
+        <button class="nav-btn">📄 Facturación</button>
+        <button class="nav-btn">💵 Liquidados</button>
+        <button class="nav-btn">📊 Reportes</button>
+        <button class="btn-nuevo nav-btn">➕ Nuevo Registro</button>
+    </div>
+
+    <!-- List View -->
+    <div class="list-view">
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <label>🔍 Búsqueda:</label>
+                <input type="text" placeholder="Buscar..." id="searchInput">
+            </div>
+            <div class="filter-group">
+                <label>🎯 Año:</label>
+                <select id="yearFilter">
+                    <option>Todos</option>
+                    <option>2026</option>
+                    <option>2025</option>
+                    <option>2024</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>📍 Estado:</label>
+                <select id="statusFilter">
+                    <option>Todos</option>
+                    <option>EN CALIFICACION</option>
+                    <option>INSCRITO</option>
+                    <option>OBSERVADO</option>
+                    <option>LIQUIDADO</option>
+                    <option>TACHADO</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>👤 Abogado:</label>
+                <select id="lawyerFilter">
+                    <option>Todas</option>
+                    <option>DIEGO</option>
+                    <option>VICTOR</option>
+                    <option>MARTHA</option>
+                    <option>ESTHEPHANY</option>
+                    <option>MELINA</option>
+                    <option>FIORELLA</option>
+                    <option>JEANETH</option>
+                </select>
+            </div>
+            <button class="btn-limpiar">🗑️ Limpiar</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table id="registrosTable">
+                <thead>
+                    <tr>
+                        <th>ITEM</th>
+                        <th>FECHA PRESENTADO</th>
+                        <th>FECHA DE REINGRESO</th>
+                        <th>ABOGADOS</th>
+                        <th>KARDEX</th>
+                        <th>SOLICITUD</th>
+                        <th>TÍTULO</th>
+                        <th>OF. REGISTRAL</th>
+                        <th>REGISTRO</th>
+                        <th>CLIENTE</th>
+                        <th>FECHA DE ESTADO</th>
+                        <th>ESTADO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Los datos se cargarán dinámicamente aquí -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Detail View -->
+    <div class="detail-view" id="detailView">
+        <div class="detail-header">
+            <h2 class="detail-title">📋 Detalle del Registro</h2>
+            <div class="detail-actions">
+                <button class="btn-back" onclick="hideDetail()">← Volver al Listado</button>
+                <button class="btn-save" onclick="saveChanges()">💾 Guardar Cambios</button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('general')">Información General</button>
+            <button class="tab" onclick="switchTab('seguimiento')">Seguimiento</button>
+            <button class="tab" onclick="switchTab('documentos')">Documentos</button>
+        </div>
+
+        <!-- Tab: General Information -->
+        <div class="tab-content active" id="tab-general">
+            <div class="form-section">
+                <h3 class="form-section-title">📊 Datos Principales</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Kardex Nro.</label>
+                        <input type="text" id="kardex">
+                    </div>
+                    <div class="form-group">
+                        <label>Solicitud</label>
+                        <input type="text" id="solicitud">
+                    </div>
+                    <div class="form-group">
+                        <label>Título</label>
+                        <input type="text" id="titulo">
+                    </div>
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select id="estado">
+                            <option>EN CALIFICACION</option>
+                            <option>INSCRITO</option>
+                            <option>OBSERVADO</option>
+                            <option>LIQUIDADO</option>
+                            <option>TACHADO</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="form-section-title">📅 Fechas</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Fecha de Presentación</label>
+                        <input type="date" id="fechaPresentacion">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Reingreso</label>
+                        <input type="date" id="fechaReingreso">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Estado</label>
+                        <input type="date" id="fechaEstado">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Ofrecida</label>
+                        <input type="date" id="fechaOfrecida">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="form-section-title">👥 Responsables y Cliente</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Abogado Asignado</label>
+                        <select id="abogado">
+                            <option value="">-- Seleccione --</option>
+                            <option>DIEGO</option>
+                            <option>VICTOR</option>
+                            <option>MARTHA</option>
+                            <option>ESTHEPHANY</option>
+                            <option>MELINA</option>
+                            <option>FIORELLA</option>
+                            <option>JEANETH</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cliente</label>
+                        <input type="text" id="cliente">
+                    </div>
+                    <div class="form-group">
+                        <label>Oficina Registral</label>
+                        <select id="oficinaRegistral">
+                            <option value="">-- Seleccione --</option>
+                            <option>LIMA</option>
+                            <option>CALLAO</option>
+                            <option>CAÑETE</option>
+                            <option>HUARAL</option>
+                            <option>TARAPOTO</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Registro</label>
+                        <input type="text" id="tipoRegistro">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="form-section-title">📞 Información de Contacto</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" id="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="correo">
+                    </div>
+                    <div class="form-group">
+                        <label>Hora</label>
+                        <input type="time" id="hora">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="form-section-title">📝 Observaciones</h3>
+                <div class="form-group">
+                    <label>Notas y Comentarios</label>
+                    <textarea id="observaciones" placeholder="Ingrese observaciones o comentarios adicionales..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Seguimiento -->
+        <div class="tab-content" id="tab-seguimiento">
+            <div class="form-section">
+                <h3 class="form-section-title">📋 Historial de Actividades</h3>
+                <div class="activity-log">
+                    <div class="log-header">Registro de Actividades del Kardex</div>
+                    <div class="log-item">
+                        <div class="log-content">No hay actividades registradas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Documentos -->
+        <div class="tab-content" id="tab-documentos">
+            <div class="form-section">
+                <h3 class="form-section-title">📄 Gestión de Documentos</h3>
+                <div class="form-group">
+                    <label>Subir Nuevo Documento</label>
+                    <input type="file" id="uploadDoc" multiple>
+                </div>
+                <button class="btn-save" style="margin-top: 15px;">📤 Subir Documento</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
